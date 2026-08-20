@@ -26,7 +26,7 @@ const leadership = [
   { name: "Vicky Sullivan", title: "Community Outreach" },
   { name: "Kyle McConnell", title: "Treasurer" },
   { name: "Betsy McConnell", title: "Treasurer" },
-  { name: "Vic Agular", title: "Member-at-Large" },
+  { name: "Vic Agular", title: "Running Coach, Mentor" },
 ];
 
 const donationAmounts = ["$50", "$100", "$150", "$400", "Custom Donation"];
