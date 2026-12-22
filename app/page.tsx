@@ -238,52 +238,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="sponsors" className="border-y border-slate-200 bg-slate-50/80">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-          <div className="max-w-3xl text-center mx-auto">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Community Partners</p>
-            <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
-              Working together to remove barriers and create opportunity.
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="flex items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <Image
-                src="/rise-physical-therapy2.png"
-                alt="Rise Physical Therapy"
-                width={320}
-                height={140}
-                className="h-20 w-auto object-contain"
-              />
-            </div>
-            <div className="flex items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <Image
-                src="/delaware-running-company.png"
-                alt="Delaware Running Company"
-                width={320}
-                height={140}
-                className="h-20 w-auto object-contain"
-              />
-            </div>
-          </div>
-
-          <div className="mx-auto mt-10 max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-10">
-            <h3 className="text-2xl font-semibold text-slate-950">Interested in partnering with Rise to Run?</h3>
-            <p className="mt-4 text-lg leading-8 text-slate-600">
-              We&apos;re looking for businesses and organizations that believe everyone deserves the opportunity to run.
-              Your support helps provide shoes, race entries, coaching, mentorship, and running gear.
-            </p>
-            <a
-              href="#contact"
-              className="mt-8 inline-flex rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
-            >
-              Become a Sponsor
-            </a>
-          </div>
-        </div>
-      </section>
-
       <section id="volunteer" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
@@ -335,6 +289,78 @@ export default function Home() {
             <p className="mt-3 text-lg text-slate-200">
               Reserve space for Zeffy, Stripe, or PayPal.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sponsors" className="border-y border-slate-200 bg-slate-50/80">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Our Sponsors</p>
+            <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
+              Thank you to all of our sponcers
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
+              <Image
+                src="/rise-physical-therapy2.png"
+                alt="Rise Physical Therapy"
+                width={320}
+                height={140}
+                className="h-20 w-auto object-contain"
+              />
+            </div>
+            <div className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
+              <Image
+                src="/delaware-running-company.png"
+                alt="Delaware Running Company"
+                width={320}
+                height={140}
+                className="h-20 w-auto object-contain"
+              />
+            </div>
+            <div className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
+              <Image
+                src="/first-state-orthopedics.png"
+                alt="First State Orthopaedics"
+                width={320}
+                height={140}
+                className="h-20 w-auto object-contain"
+              />
+            </div>
+            {[1, 2, 3].map((slot) => (
+              <div
+                key={slot}
+                className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-dashed border-slate-300 bg-white p-8 text-center shadow-sm"
+                aria-label={`Sponsor logo space ${slot}`}
+              >
+                {slot === 1 ? (
+                  <span className="font-['Times_New_Roman'] text-2xl font-bold text-black">
+                    CSP Family Foundation
+                  </span>
+                ) : (
+                  <span className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">
+                    Sponsor Logo
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-10 max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-10">
+            <h3 className="text-2xl font-semibold text-slate-950">Interested in partnering with Rise to Run?</h3>
+            <p className="mt-4 text-lg leading-8 text-slate-600">
+              We&apos;re looking for businesses and organizations that believe everyone deserves the opportunity to run.
+              Your support helps provide shoes, race entries, coaching, mentorship, and running gear.
+            </p>
+            <a
+              href="#contact"
+              className="mt-8 inline-flex rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            >
+              Email us to Become a Sponser
+            </a>
           </div>
         </div>
       </section>
