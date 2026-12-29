@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { MotionCard, MotionLink, Reveal } from "./motion-effects";
+import { MotionCard, MotionLink, Reveal, RevealItem } from "./motion-effects";
 
 const navigation = [
   { label: "Home", href: "#home" },
@@ -67,19 +67,25 @@ export default function Home() {
       </header>
 
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
-        <Reveal className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="flex flex-col justify-center">
-            <span className="mb-4 w-fit rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
-              Equity in movement
-            </span>
-            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              Removing Barriers. Creating Opportunity.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              Helping remove barriers to running by connecting individuals with gear,
-              coaching, mentorship, community, and race opportunities.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+        <Reveal className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]" hero>
+          <RevealItem className="flex flex-col justify-center">
+            <RevealItem className="mb-4">
+              <span className="w-fit rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
+                Equity in movement
+              </span>
+            </RevealItem>
+            <RevealItem>
+              <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+                Removing Barriers. Creating Opportunity.
+              </h1>
+            </RevealItem>
+            <RevealItem>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+                Helping remove barriers to running by connecting individuals with gear,
+                coaching, mentorship, community, and race opportunities.
+              </p>
+            </RevealItem>
+            <RevealItem className="mt-8 flex flex-wrap gap-4">
               <MotionLink
                 href="https://docs.google.com/forms/d/e/1FAIpQLSemERtfz0VDwLvZO0lFYOW8tm-5Lazsmmoirfc9x1fINkdm4g/viewform"
                 target="_blank"
@@ -100,84 +106,108 @@ export default function Home() {
               >
                 Donate
               </MotionLink>
-            </div>
-          </div>
+            </RevealItem>
+          </RevealItem>
 
-          <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-emerald-50 via-white to-slate-50 p-6 shadow-sm">
+          <RevealItem className="rounded-3xl border border-slate-200 bg-gradient-to-br from-emerald-50 via-white to-slate-50 p-6 shadow-sm">
             <div className="flex h-full min-h-[420px] items-center justify-center overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-4">
-              <Image
-                src="/milk-run.png"
-                alt="Rise to Run community running image"
-                width={800}
-                height={700}
-                className="h-full w-full rounded-[1.4rem] object-cover"
-                priority
-              />
+              <RevealItem className="h-full w-full" media>
+                <Image
+                  src="/milk-run.png"
+                  alt="Rise to Run community running image"
+                  width={800}
+                  height={700}
+                  className="h-full w-full rounded-[1.4rem] object-cover"
+                  priority
+                />
+              </RevealItem>
             </div>
-          </div>
+          </RevealItem>
         </Reveal>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
         <Reveal className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm sm:p-10 lg:p-14">
-          <div className="max-w-4xl">
-            <h2 className="text-3xl font-semibold text-slate-950 sm:text-4xl lg:text-5xl">
-              More Than Running
-            </h2>
-            <div className="mt-6 space-y-5 text-lg leading-8 text-slate-600">
-              <p>
-                At Rise to Run, we believe no one should have to face life&apos;s challenges alone. Through a supportive running community,
-                we strive to create a place where individuals can build confidence, develop meaningful connections, and discover the
-                positive impact that movement can have on their lives.
-              </p>
-              <p>
-                Whether someone is navigating personal obstacles, mental health challenges, recovery from addiction, financial barriers,
-                or simply looking for encouragement and belonging, Rise to Run is committed to fostering an environment where everyone
-                is welcomed, supported, and empowered to move forward—one step at a time.
-              </p>
-            </div>
-          </div>
+          <RevealItem className="max-w-4xl">
+            <RevealItem>
+              <h2 className="text-3xl font-semibold text-slate-950 sm:text-4xl lg:text-5xl">
+                More Than Running
+              </h2>
+            </RevealItem>
+            <RevealItem className="mt-6 space-y-5 text-lg leading-8 text-slate-600">
+              <RevealItem>
+                <p>
+                  At Rise to Run, we believe no one should have to face life&apos;s challenges alone. Through a supportive running community,
+                  we strive to create a place where individuals can build confidence, develop meaningful connections, and discover the
+                  positive impact that movement can have on their lives.
+                </p>
+              </RevealItem>
+              <RevealItem>
+                <p>
+                  Whether someone is navigating personal obstacles, mental health challenges, recovery from addiction, financial barriers,
+                  or simply looking for encouragement and belonging, Rise to Run is committed to fostering an environment where everyone
+                  is welcomed, supported, and empowered to move forward—one step at a time.
+                </p>
+              </RevealItem>
+            </RevealItem>
+          </RevealItem>
         </Reveal>
       </section>
 
       <section id="about" className="border-y border-slate-200 bg-slate-50/80">
         <Reveal className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Our mission</p>
-            <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
-              A welcoming path to running for all ages and abilities.
-            </h2>
-          </div>
-          <div className="space-y-4 text-lg leading-8 text-slate-600">
-            <p>
-              Rise to Run exists to help young people and families access the tools,
-              confidence, and support needed to participate in running with dignity and joy.
-            </p>
-            <p>
-              We focus on removing practical barriers such as equipment, coaching, entry
-              fees, and transportation so more people can experience the benefits of movement.
-            </p>
-          </div>
+          <RevealItem>
+            <RevealItem>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Our mission</p>
+            </RevealItem>
+            <RevealItem>
+              <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
+                A welcoming path to running for all ages and abilities.
+              </h2>
+            </RevealItem>
+          </RevealItem>
+          <RevealItem className="space-y-4 text-lg leading-8 text-slate-600">
+            <RevealItem>
+              <p>
+                Rise to Run exists to help young people and families access the tools,
+                confidence, and support needed to participate in running with dignity and joy.
+              </p>
+            </RevealItem>
+            <RevealItem>
+              <p>
+                We focus on removing practical barriers such as equipment, coaching, entry
+                fees, and transportation so more people can experience the benefits of movement.
+              </p>
+            </RevealItem>
+          </RevealItem>
         </Reveal>
       </section>
 
       <section id="programs" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <Reveal className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-10 lg:p-14">
-          <div className="max-w-4xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Apply for Support</p>
-            <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl lg:text-5xl">
-              Running should be for everyone.
-            </h2>
-            <p className="mt-6 text-lg leading-8 text-slate-600">
-              Rise to Run helps remove barriers to running by connecting individuals with running gear, proper shoe fitting,
-              coaching, mentorship, training opportunities, race entries, and a supportive community.
-            </p>
-            <p className="mt-4 text-lg leading-8 text-slate-600">
-              If you or someone you know could benefit from these resources, we&apos;d love to hear your story.
-            </p>
-          </div>
+        <Reveal className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-10 lg:p-14" delay={0.02}>
+          <RevealItem className="max-w-4xl">
+            <RevealItem>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Apply for Support</p>
+            </RevealItem>
+            <RevealItem>
+              <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl lg:text-5xl">
+                Running should be for everyone.
+              </h2>
+            </RevealItem>
+            <RevealItem>
+              <p className="mt-6 text-lg leading-8 text-slate-600">
+                Rise to Run helps remove barriers to running by connecting individuals with running gear, proper shoe fitting,
+                coaching, mentorship, training opportunities, race entries, and a supportive community.
+              </p>
+            </RevealItem>
+            <RevealItem>
+              <p className="mt-4 text-lg leading-8 text-slate-600">
+                If you or someone you know could benefit from these resources, we&apos;d love to hear your story.
+              </p>
+            </RevealItem>
+          </RevealItem>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <RevealItem className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {[
               {
                 icon: "👟",
@@ -211,24 +241,34 @@ export default function Home() {
               },
             ].map((item) => (
               <MotionCard key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
-                <div className="text-3xl">{item.icon}</div>
-                <h3 className="mt-4 text-lg font-semibold text-slate-900">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
+                <RevealItem>
+                  <div className="text-3xl">{item.icon}</div>
+                </RevealItem>
+                <RevealItem>
+                  <h3 className="mt-4 text-lg font-semibold text-slate-900">{item.title}</h3>
+                </RevealItem>
+                <RevealItem>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
+                </RevealItem>
               </MotionCard>
             ))}
-          </div>
+          </RevealItem>
 
-          <div className="mt-10 rounded-[1.5rem] border border-emerald-200 bg-emerald-50 p-6 sm:p-8">
-            <h3 className="text-xl font-semibold text-slate-950">Who should apply?</h3>
-            <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-700 sm:text-base">
-              <li>• New runners</li>
-              <li>• Youth runners</li>
-              <li>• Individuals facing financial barriers</li>
-              <li>• Anyone looking for support, mentorship, or access to running opportunities</li>
-            </ul>
-          </div>
+          <RevealItem className="mt-10 rounded-[1.5rem] border border-emerald-200 bg-emerald-50 p-6 sm:p-8">
+            <RevealItem>
+              <h3 className="text-xl font-semibold text-slate-950">Who should apply?</h3>
+            </RevealItem>
+            <RevealItem>
+              <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-700 sm:text-base">
+                <li>• New runners</li>
+                <li>• Youth runners</li>
+                <li>• Individuals facing financial barriers</li>
+                <li>• Anyone looking for support, mentorship, or access to running opportunities</li>
+              </ul>
+            </RevealItem>
+          </RevealItem>
 
-          <div className="mt-10 flex justify-center">
+          <RevealItem className="mt-10 flex justify-center">
             <MotionLink
               href="https://docs.google.com/forms/d/e/1FAIpQLSemERtfz0VDwLvZO0lFYOW8tm-5Lazsmmoirfc9x1fINkdm4g/viewform"
               target="_blank"
@@ -237,42 +277,58 @@ export default function Home() {
             >
               Apply for Support
             </MotionLink>
-          </div>
+          </RevealItem>
         </Reveal>
       </section>
 
       <section id="volunteer" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <Reveal className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Leadership</p>
-            <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
-              Board leadership guiding the work.
-            </h2>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+        <Reveal className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]" delay={0.08}>
+          <RevealItem>
+            <RevealItem>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Leadership</p>
+            </RevealItem>
+            <RevealItem>
+              <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
+                Board leadership guiding the work.
+              </h2>
+            </RevealItem>
+          </RevealItem>
+          <RevealItem className="grid gap-4 sm:grid-cols-2">
             {leadership.map((person) => (
-              <div key={person.name} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-900">{person.name}</h3>
-                <p className="mt-2 text-sm text-slate-600">{person.title}</p>
-              </div>
+              <MotionCard key={person.name} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <RevealItem>
+                  <h3 className="text-lg font-semibold text-slate-900">{person.name}</h3>
+                </RevealItem>
+                <RevealItem>
+                  <p className="mt-2 text-sm text-slate-600">{person.title}</p>
+                </RevealItem>
+              </MotionCard>
             ))}
-          </div>
+          </RevealItem>
         </Reveal>
       </section>
 
       <section id="donate" className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-        <Reveal className="rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl sm:p-10 lg:p-12">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-400">Donate</p>
-            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Every dollar helps.</h2>
-            <p className="mt-4 text-lg leading-8 text-slate-300">
-              A gift of $150 provides shoes, fitting, and a race entry for one kid.
-            </p>
-            <p className="mt-2 text-lg leading-8 text-slate-300">
-              A donation of $400 provides shoes, fitting, race entries, and training support for an entire family.
-            </p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
+        <Reveal className="rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl sm:p-10 lg:p-12" delay={0.03}>
+          <RevealItem className="max-w-3xl">
+            <RevealItem>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-400">Donate</p>
+            </RevealItem>
+            <RevealItem>
+              <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Every dollar helps.</h2>
+            </RevealItem>
+            <RevealItem>
+              <p className="mt-4 text-lg leading-8 text-slate-300">
+                A gift of $150 provides shoes, fitting, and a race entry for one kid.
+              </p>
+            </RevealItem>
+            <RevealItem>
+              <p className="mt-2 text-lg leading-8 text-slate-300">
+                A donation of $400 provides shoes, fitting, race entries, and training support for an entire family.
+              </p>
+            </RevealItem>
+          </RevealItem>
+          <RevealItem className="mt-8 flex flex-wrap gap-3">
             {donationAmounts.map((amount) => (
               <MotionLink
                 key={amount}
@@ -286,52 +342,66 @@ export default function Home() {
                 {amount}
               </MotionLink>
             ))}
-          </div>
-          <div className="mt-10 rounded-2xl border border-white/10 bg-white/10 p-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-slate-300">Payment options</p>
-            <p className="mt-3 text-lg text-slate-200">
-              Reserve space for Zeffy, Stripe, or PayPal.
-            </p>
-          </div>
+          </RevealItem>
+          <RevealItem className="mt-10 rounded-2xl border border-white/10 bg-white/10 p-6">
+            <RevealItem>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-slate-300">Payment options</p>
+            </RevealItem>
+            <RevealItem>
+              <p className="mt-3 text-lg text-slate-200">
+                Reserve space for Zeffy, Stripe, or PayPal.
+              </p>
+            </RevealItem>
+          </RevealItem>
         </Reveal>
       </section>
 
       <section id="sponsors" className="border-y border-slate-200 bg-slate-50/80">
-        <Reveal className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Our Sponsors</p>
-            <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
-              Thank you to all of our sponcers
-            </h2>
-          </div>
+        <Reveal className="mx-auto max-w-7xl px-6 py-20 lg:px-8" delay={0.1}>
+          <RevealItem className="mx-auto max-w-3xl text-center">
+            <RevealItem>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Our Sponsors</p>
+            </RevealItem>
+            <RevealItem>
+              <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
+                Thank you to all of our sponcers
+              </h2>
+            </RevealItem>
+          </RevealItem>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealItem className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <MotionCard className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <Image
-                src="/rise-physical-therapy2.png"
-                alt="Rise Physical Therapy"
-                width={320}
-                height={140}
-                className="h-20 w-auto object-contain"
-              />
+              <RevealItem className="flex h-20 w-full items-center justify-center" media>
+                <Image
+                  src="/rise-physical-therapy2.png"
+                  alt="Rise Physical Therapy"
+                  width={320}
+                  height={140}
+                  className="h-20 w-auto object-contain"
+                />
+              </RevealItem>
             </MotionCard>
             <MotionCard className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <Image
-                src="/delaware-running-company.png"
-                alt="Delaware Running Company"
-                width={320}
-                height={140}
-                className="h-20 w-auto object-contain"
-              />
+              <RevealItem className="flex h-20 w-full items-center justify-center" media>
+                <Image
+                  src="/delaware-running-company.png"
+                  alt="Delaware Running Company"
+                  width={320}
+                  height={140}
+                  className="h-20 w-auto object-contain"
+                />
+              </RevealItem>
             </MotionCard>
             <MotionCard className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <Image
-                src="/first-state-orthopedics.png"
-                alt="First State Orthopaedics"
-                width={320}
-                height={140}
-                className="h-20 w-auto object-contain"
-              />
+              <RevealItem className="flex h-20 w-full items-center justify-center" media>
+                <Image
+                  src="/first-state-orthopedics.png"
+                  alt="First State Orthopaedics"
+                  width={320}
+                  height={140}
+                  className="h-20 w-auto object-contain"
+                />
+              </RevealItem>
             </MotionCard>
             {[1, 2, 3].map((slot) => (
               <MotionCard
@@ -340,31 +410,39 @@ export default function Home() {
                 aria-label={`Sponsor logo space ${slot}`}
               >
                 {slot === 1 ? (
-                  <span className="font-['Times_New_Roman'] text-2xl font-bold text-black">
-                    CSP Family Foundation
-                  </span>
+                  <RevealItem>
+                    <span className="font-['Times_New_Roman'] text-2xl font-bold text-black">
+                      CSP Family Foundation
+                    </span>
+                  </RevealItem>
                 ) : (
-                  <span className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">
-                    Sponsor Logo
-                  </span>
+                  <RevealItem>
+                    <span className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      Sponsor Logo
+                    </span>
+                  </RevealItem>
                 )}
               </MotionCard>
             ))}
-          </div>
+          </RevealItem>
 
-          <div className="mx-auto mt-10 max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-10">
-            <h3 className="text-2xl font-semibold text-slate-950">Interested in partnering with Rise to Run?</h3>
-            <p className="mt-4 text-lg leading-8 text-slate-600">
-              We&apos;re looking for businesses and organizations that believe everyone deserves the opportunity to run.
-              Your support helps provide shoes, race entries, coaching, mentorship, and running gear.
-            </p>
+          <RevealItem className="mx-auto mt-10 max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-10">
+            <RevealItem>
+              <h3 className="text-2xl font-semibold text-slate-950">Interested in partnering with Rise to Run?</h3>
+            </RevealItem>
+            <RevealItem>
+              <p className="mt-4 text-lg leading-8 text-slate-600">
+                We&apos;re looking for businesses and organizations that believe everyone deserves the opportunity to run.
+                Your support helps provide shoes, race entries, coaching, mentorship, and running gear.
+              </p>
+            </RevealItem>
             <MotionLink
               href="#contact"
               className="mt-8 inline-flex rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
             >
               Email us to Become a Sponser
             </MotionLink>
-          </div>
+          </RevealItem>
         </Reveal>
       </section>
 
