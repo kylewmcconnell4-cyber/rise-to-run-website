@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MotionCard, MotionLink, Reveal } from "./motion-effects";
 
 const navigation = [
   { label: "Home", href: "#home" },
@@ -56,67 +57,69 @@ export default function Home() {
               </a>
             ))}
           </nav>
-          <a
+          <MotionLink
             href="#donate"
             className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
           >
             Donate
-          </a>
+          </MotionLink>
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-28">
-        <div className="flex flex-col justify-center">
-          <span className="mb-4 w-fit rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
-            Equity in movement
-          </span>
-          <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            Removing Barriers. Creating Opportunity.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-            Helping remove barriers to running by connecting individuals with gear,
-            coaching, mentorship, community, and race opportunities.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSemERtfz0VDwLvZO0lFYOW8tm-5Lazsmmoirfc9x1fINkdm4g/viewform"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
-            >
-              Apply
-            </a>
-            <a
-              href="#volunteer"
-              className="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700"
-            >
-              Volunteer
-            </a>
-            <a
-              href="#donate"
-              className="rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
-            >
-              Donate
-            </a>
+      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <Reveal className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="flex flex-col justify-center">
+            <span className="mb-4 w-fit rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
+              Equity in movement
+            </span>
+            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+              Removing Barriers. Creating Opportunity.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+              Helping remove barriers to running by connecting individuals with gear,
+              coaching, mentorship, community, and race opportunities.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <MotionLink
+                href="https://docs.google.com/forms/d/e/1FAIpQLSemERtfz0VDwLvZO0lFYOW8tm-5Lazsmmoirfc9x1fINkdm4g/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Apply
+              </MotionLink>
+              <MotionLink
+                href="#volunteer"
+                className="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700"
+              >
+                Volunteer
+              </MotionLink>
+              <MotionLink
+                href="#donate"
+                className="rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+              >
+                Donate
+              </MotionLink>
+            </div>
           </div>
-        </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-emerald-50 via-white to-slate-50 p-6 shadow-sm">
-          <div className="flex h-full min-h-[420px] items-center justify-center overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-4">
-            <Image
-              src="/milk-run.png"
-              alt="Rise to Run community running image"
-              width={800}
-              height={700}
-              className="h-full w-full rounded-[1.4rem] object-cover"
-              priority
-            />
+          <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-emerald-50 via-white to-slate-50 p-6 shadow-sm">
+            <div className="flex h-full min-h-[420px] items-center justify-center overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-4">
+              <Image
+                src="/milk-run.png"
+                alt="Rise to Run community running image"
+                width={800}
+                height={700}
+                className="h-full w-full rounded-[1.4rem] object-cover"
+                priority
+              />
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm sm:p-10 lg:p-14">
+        <Reveal className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm sm:p-10 lg:p-14">
           <div className="max-w-4xl">
             <h2 className="text-3xl font-semibold text-slate-950 sm:text-4xl lg:text-5xl">
               More Than Running
@@ -134,11 +137,11 @@ export default function Home() {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section id="about" className="border-y border-slate-200 bg-slate-50/80">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+        <Reveal className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Our mission</p>
             <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
@@ -155,11 +158,11 @@ export default function Home() {
               fees, and transportation so more people can experience the benefits of movement.
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section id="programs" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-10 lg:p-14">
+        <Reveal className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] sm:p-10 lg:p-14">
           <div className="max-w-4xl">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Apply for Support</p>
             <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl lg:text-5xl">
@@ -207,11 +210,11 @@ export default function Home() {
                 text: "Build confidence, improve your health, and reach your goals.",
               },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+              <MotionCard key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
                 <div className="text-3xl">{item.icon}</div>
                 <h3 className="mt-4 text-lg font-semibold text-slate-900">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
-              </div>
+              </MotionCard>
             ))}
           </div>
 
@@ -226,20 +229,20 @@ export default function Home() {
           </div>
 
           <div className="mt-10 flex justify-center">
-            <a
+            <MotionLink
               href="https://docs.google.com/forms/d/e/1FAIpQLSemERtfz0VDwLvZO0lFYOW8tm-5Lazsmmoirfc9x1fINkdm4g/viewform"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full rounded-full bg-emerald-600 px-6 py-4 text-center text-base font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 sm:w-auto sm:min-w-[280px]"
             >
               Apply for Support
-            </a>
+            </MotionLink>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section id="volunteer" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <Reveal className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Leadership</p>
             <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
@@ -254,11 +257,11 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section id="donate" className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-        <div className="rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl sm:p-10 lg:p-12">
+        <Reveal className="rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl sm:p-10 lg:p-12">
           <div className="max-w-3xl">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-400">Donate</p>
             <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Every dollar helps.</h2>
@@ -271,7 +274,7 @@ export default function Home() {
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             {donationAmounts.map((amount) => (
-              <a
+              <MotionLink
                 key={amount}
                 href="#contact"
                 className={`rounded-full px-5 py-3 text-sm font-semibold transition ${
@@ -281,7 +284,7 @@ export default function Home() {
                 }`}
               >
                 {amount}
-              </a>
+              </MotionLink>
             ))}
           </div>
           <div className="mt-10 rounded-2xl border border-white/10 bg-white/10 p-6">
@@ -290,11 +293,11 @@ export default function Home() {
               Reserve space for Zeffy, Stripe, or PayPal.
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section id="sponsors" className="border-y border-slate-200 bg-slate-50/80">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Our Sponsors</p>
             <h2 className="mt-4 text-3xl font-semibold text-slate-950 sm:text-4xl">
@@ -303,7 +306,7 @@ export default function Home() {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
+            <MotionCard className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
               <Image
                 src="/rise-physical-therapy2.png"
                 alt="Rise Physical Therapy"
@@ -311,8 +314,8 @@ export default function Home() {
                 height={140}
                 className="h-20 w-auto object-contain"
               />
-            </div>
-            <div className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
+            </MotionCard>
+            <MotionCard className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
               <Image
                 src="/delaware-running-company.png"
                 alt="Delaware Running Company"
@@ -320,8 +323,8 @@ export default function Home() {
                 height={140}
                 className="h-20 w-auto object-contain"
               />
-            </div>
-            <div className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
+            </MotionCard>
+            <MotionCard className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-slate-200 bg-white p-8 shadow-sm">
               <Image
                 src="/first-state-orthopedics.png"
                 alt="First State Orthopaedics"
@@ -329,9 +332,9 @@ export default function Home() {
                 height={140}
                 className="h-20 w-auto object-contain"
               />
-            </div>
+            </MotionCard>
             {[1, 2, 3].map((slot) => (
-              <div
+              <MotionCard
                 key={slot}
                 className="flex min-h-36 items-center justify-center rounded-[1.75rem] border border-dashed border-slate-300 bg-white p-8 text-center shadow-sm"
                 aria-label={`Sponsor logo space ${slot}`}
@@ -345,7 +348,7 @@ export default function Home() {
                     Sponsor Logo
                   </span>
                 )}
-              </div>
+              </MotionCard>
             ))}
           </div>
 
@@ -355,14 +358,14 @@ export default function Home() {
               We&apos;re looking for businesses and organizations that believe everyone deserves the opportunity to run.
               Your support helps provide shoes, race entries, coaching, mentorship, and running gear.
             </p>
-            <a
+            <MotionLink
               href="#contact"
               className="mt-8 inline-flex rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
             >
               Email us to Become a Sponser
-            </a>
+            </MotionLink>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <footer id="contact" className="border-t border-slate-200 bg-white">
