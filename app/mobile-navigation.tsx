@@ -26,7 +26,7 @@ export function MobileNavigation() {
       }
     };
 
-    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const desktopQuery = window.matchMedia("(min-width: 1280px)");
     const handleDesktopChange = (event: MediaQueryListEvent) => {
       if (event.matches) setIsOpen(false);
     };
@@ -43,11 +43,11 @@ export function MobileNavigation() {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={buttonRef}
         type="button"
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 transition hover:border-emerald-500 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 transition hover:border-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-controls="mobile-navigation"
         aria-expanded={isOpen}
@@ -84,7 +84,7 @@ export function MobileNavigation() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="absolute inset-x-0 top-full border-b border-slate-200 bg-white px-4 py-3 shadow-lg"
+          className="absolute inset-x-0 top-full border-b border-slate-200 bg-white px-4 py-4 shadow-xl shadow-slate-950/10"
         >
           <div className="mx-auto max-w-7xl">
             {navigation.map((item) => (
@@ -92,7 +92,7 @@ export function MobileNavigation() {
                 key={item.label}
                 href={item.href}
                 onClick={closeMenu}
-                className="flex min-h-11 items-center rounded-xl px-4 text-base font-semibold text-slate-800 transition hover:bg-slate-100 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700"
+                className="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-slate-800 transition hover:bg-slate-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700"
               >
                 {item.label}
               </a>

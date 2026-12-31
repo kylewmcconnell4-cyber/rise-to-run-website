@@ -6,25 +6,25 @@ import type { ComponentProps, ReactNode } from "react";
 const smoothEase = [0.22, 1, 0.36, 1] as const;
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.55,
+      duration: 0.65,
       ease: smoothEase,
-      staggerChildren: 0.075,
+      staggerChildren: 0.06,
     },
   },
 };
 
 const imageVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.9 },
+  hidden: { opacity: 0, y: 12, scale: 0.98 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.72, ease: smoothEase },
+    transition: { duration: 0.8, ease: smoothEase },
   },
 };
 
@@ -49,7 +49,7 @@ export function Reveal({
   const variants = {
     hidden: {
       opacity: 0,
-      y: hero ? 58 : 52,
+      y: hero ? 32 : 20,
       ...(hero ? { scale: 0.96 } : {}),
     },
     visible: {
@@ -57,7 +57,7 @@ export function Reveal({
       y: 0,
       ...(hero ? { scale: 1 } : {}),
       transition: {
-        duration: hero ? 0.9 : 0.74,
+        duration: hero ? 0.8 : 0.65,
         ease: smoothEase,
         delayChildren: hero ? 0.14 : delay,
         staggerChildren: hero ? 0.16 : 0.12,
@@ -107,10 +107,10 @@ export function MotionCard({ children, className, ...props }: MotionContainerPro
       className={className}
       variants={itemVariants}
       whileHover={{
-        y: -7,
-        scale: 1.035,
-        boxShadow: "0 20px 36px -24px rgba(15, 23, 42, 0.45)",
-        transition: { type: "spring", stiffness: 320, damping: 22 },
+        y: -3,
+        scale: 1.01,
+        boxShadow: "0 18px 36px -28px rgba(15, 23, 42, 0.35)",
+        transition: { type: "spring", stiffness: 280, damping: 24 },
       }}
       transition={{ duration: 0.55, ease: smoothEase }}
     >
@@ -130,9 +130,9 @@ export function MotionLink({ children, ...props }: MotionLinkProps) {
       {...props}
       variants={itemVariants}
       whileHover={{
-        y: -2,
-        scale: 1.06,
-        transition: { type: "spring", stiffness: 360, damping: 22 },
+        y: -1,
+        scale: 1.02,
+        transition: { type: "spring", stiffness: 320, damping: 24 },
       }}
       whileTap={{
         scale: 0.97,

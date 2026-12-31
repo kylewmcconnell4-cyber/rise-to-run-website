@@ -3,11 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
-  --navy: #0f172a;
+  --navy: #0b1f3a;
   --emerald: #047857;
   --emerald-hover: #065f46;
   --muted: #475569;
-  --light-gray: #f1f5f9;
+  --light-gray: #f8fafc;
 }
 
 @theme inline {
@@ -15,6 +15,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant);
 }
 
 html {
@@ -33,7 +34,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -53,12 +54,26 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+.dark-surface a:focus-visible,
+.dark-surface button:focus-visible {
+  outline-color: #ffffff;
+}
+
 p {
   text-wrap: pretty;
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  text-wrap: balance;
+}
+
 h3 {
   text-wrap: balance;
+}
+
+::selection {
+  background: #a7f3d0;
+  color: #0b1f3a;
 }
