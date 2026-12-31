@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { MotionCard, MotionLink, Reveal, RevealItem } from "./motion-effects";
+import { MobileNavigation } from "./mobile-navigation";
 
 const navigation = [
   { label: "Home", href: "#home" },
@@ -35,7 +36,7 @@ const donationAmounts = ["$50", "$100", "$150", "$400", "Custom Donation"];
 export default function Home() {
   return (
     <main id="home" className="min-h-screen bg-white text-slate-900">
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <header className="relative sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <a href="#home" className="flex shrink-0 items-center gap-3" aria-label="Rise to Run homepage">
             <Image
@@ -50,16 +51,17 @@ export default function Home() {
               Rise to Run
             </span>
           </a>
-          <nav className="hidden flex-1 items-center justify-center gap-4 text-sm font-medium text-slate-700 md:flex lg:gap-6">
+          <nav className="hidden flex-1 items-center justify-center gap-4 text-sm font-medium text-slate-700 lg:flex lg:gap-6">
             {navigation.map((item) => (
               <a key={item.label} href={item.href} className="transition hover:text-emerald-700">
                 {item.label}
               </a>
             ))}
           </nav>
+          <MobileNavigation />
           <MotionLink
             href="#donate"
-            className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            className="hidden min-h-11 items-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 lg:inline-flex"
           >
             Donate
           </MotionLink>
